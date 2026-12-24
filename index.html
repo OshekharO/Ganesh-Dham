@@ -13,18 +13,8 @@
   tailwind.config = {
     theme: {
       extend: {
-        colors: {
-          ivory: '#FAF6F0',
-          maroon: '#7A1C1C',
-          saffron: '#E86F1C',
-          gold: '#D4AF37',
-          deepmaroon: '#4A0E0E'
-        },
-        fontFamily: {
-          display: ['Cinzel','serif'],
-          devanagari: ['"Rozha One"','serif'],
-          body: ['"Plus Jakarta Sans"','sans-serif']
-        }
+        colors: { ivory: '#FAF6F0', maroon: '#7A1C1C', saffron: '#E86F1C', gold: '#D4AF37', deepmaroon: '#4A0E0E' },
+        fontFamily: { display: ['Cinzel','serif'], devanagari: ['"Rozha One"','serif'], body: ['"Plus Jakarta Sans"','sans-serif'] }
       }
     }
   }
@@ -41,8 +31,7 @@
   @keyframes fall { 0%{transform:translateY(-20px) rotate(0);opacity:1} 100%{transform:translateY(400px) rotate(360deg);opacity:0} }
   .pulse-glow { animation: glow 2s ease-in-out infinite; }
   @keyframes glow { 0%,100%{box-shadow:0 0 0 0 rgba(232,111,28,0.4)} 50%{box-shadow:0 0 0 12px rgba(232,111,28,0)} }
-  .bell-swing { transform-origin: top center; }
-  .bell-swing.ring { animation: swing .6s ease-in-out; }
+  .bell-swing.ring { animation: swing .6s ease-in-out; transform-origin: top center; }
   @keyframes swing { 0%{transform:rotate(0)} 25%{transform:rotate(15deg)} 50%{transform:rotate(-12deg)} 75%{transform:rotate(6deg)} 100%{transform:rotate(0)} }
   .diya-flame { animation: flicker 1.2s ease-in-out infinite; }
   @keyframes flicker { 0%,100%{opacity:.9;transform:scale(1)} 50%{opacity:1;transform:scale(1.1)} }
@@ -50,25 +39,23 @@
   @keyframes float { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-30px)} }
   .jaap-btn { transition: transform .1s; }
   .jaap-btn:active { transform: scale(.92); }
-  .sticky-header { backdrop-filter: blur(10px); background: rgba(250,246,240,0.85); }
+  .sticky-header { backdrop-filter: blur(10px); background: rgba(250,246,240,0.92); }
   .scroll-smooth { scroll-behavior: smooth; }
-  .audio-playing { animation: pulse 1.5s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.6} }
-  .lang-hi .en-text { display:none; }
-  .lang-en .hi-text { display:none; }
+  #mobileMenu { display:none; }
+  #mobileMenu.open { display:block; }
+  .modal-bg { background: rgba(0,0,0,0.6); }
+  @media (max-width: 768px) {
+    .hero-title { font-size: 2rem; }
+  }
 </style>
 </head>
 <body class="scroll-smooth">
 
-<!-- HEADER -->
 <header class="sticky-header sticky top-0 z-50 border-b border-[#e8d9c0]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <div class="flex items-center gap-2">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-          <circle cx="18" cy="18" r="16" stroke="#D4AF37" stroke-width="1.5"/>
-          <text x="18" y="24" text-anchor="middle" font-family="Rozha One" font-size="20" fill="#7A1C1C">ॐ</text>
-        </svg>
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" stroke="#D4AF37" stroke-width="1.5"/><text x="18" y="24" text-anchor="middle" font-family="Rozha One" font-size="20" fill="#7A1C1C">ॐ</text></svg>
         <span class="display font-bold text-maroon text-lg">Shri Ganesh Dham</span>
       </div>
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
@@ -78,67 +65,71 @@
         <a href="#stories" class="hover:text-saffron transition">Stories &amp; Teachings</a>
         <a href="#darshan" class="hover:text-saffron transition">Virtual Darshan</a>
       </nav>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
         <button id="langToggle" class="text-xs border border-[#e8d9c0] rounded-full px-3 py-1 hover:bg-white">EN / हि</button>
         <button id="audioToggle" class="w-9 h-9 rounded-full border border-[#e8d9c0] flex items-center justify-center hover:bg-white" aria-label="Toggle ambient audio">🔇</button>
         <a href="#puja" class="hidden sm:inline-block bg-maroon text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-deepmaroon transition">Book Online Puja</a>
+        <button id="hamburger" class="md:hidden w-9 h-9 rounded-full border border-[#e8d9c0] flex items-center justify-center">☰</button>
       </div>
+    </div>
+    <div id="mobileMenu" class="pb-3 space-y-2 text-sm font-medium">
+      <a href="#home" class="block hover:text-saffron">Home</a>
+      <a href="#mantras" class="block hover:text-saffron">Mantras &amp; Aarti</a>
+      <a href="#names" class="block hover:text-saffron">108 Names</a>
+      <a href="#stories" class="block hover:text-saffron">Stories &amp; Teachings</a>
+      <a href="#darshan" class="block hover:text-saffron">Virtual Darshan</a>
     </div>
   </div>
 </header>
 
-<!-- HERO -->
 <section id="home" class="hero-bg relative overflow-hidden">
   <div id="particles" class="absolute inset-0 pointer-events-none"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-10 items-center relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24 grid lg:grid-cols-2 gap-10 items-center relative z-10">
     <div>
-      <p class="text-saffron font-semibold tracking-widest text-sm mb-3">ॐ श्री गणेशाय नमः</p>
-      <h1 class="display text-4xl sm:text-5xl lg:text-6xl font-black text-maroon leading-tight">Vakratunda Mahakaya — Begin Every Journey with Wisdom</h1>
-      <p class="mt-5 text-lg text-[#5a3a2a] max-w-xl">Daily mantras, sacred texts, and live temple darshan in one peaceful digital sanctuary for devotees of Lord Ganesha.</p>
+      <p class="text-saffron font-semibold tracking-widest text-sm mb-3" data-en="ॐ श्री गणेशाय नमः" data-hi="ॐ श्री गणेशाय नमः">ॐ श्री गणेशाय नमः</p>
+      <h1 class="display text-3xl sm:text-5xl lg:text-6xl font-black text-maroon leading-tight hero-title" data-en="Vakratunda Mahakaya — Begin Every Journey with Wisdom" data-hi="वक्रतुण्ड महाकाय — हर यात्रा ज्ञान से शुरू करें">Vakratunda Mahakaya — Begin Every Journey with Wisdom</h1>
+      <p class="mt-5 text-base sm:text-lg text-[#5a3a2a] max-w-xl" data-en="Daily mantras, sacred texts, and live temple darshan in one peaceful digital sanctuary for devotees of Lord Ganesha." data-hi="भगवान गणेश के भक्तों के लिए एक शांत डिजिटल अभयारण्य में दैनिक मंत्र, पवित्र ग्रंथ और लाइव मंदिर दर्शन।">Daily mantras, sacred texts, and live temple darshan in one peaceful digital sanctuary for devotees of Lord Ganesha.</p>
       <div class="mt-8 flex flex-wrap gap-4">
-        <button id="playAarti" class="bg-saffron text-white font-semibold px-6 py-3 rounded-full shadow-lg hover:bg-[#d45f10] transition pulse-glow">▶ Listen to Morning Aarti</button>
-        <a href="#panchang" class="border-2 border-maroon text-maroon font-semibold px-6 py-3 rounded-full hover:bg-maroon hover:text-white transition">Explore Sankashti Dates</a>
+        <button id="playAarti" class="bg-saffron text-white font-semibold px-6 py-3 rounded-full shadow-lg hover:bg-[#d45f10] transition pulse-glow" data-en="▶ Listen to Morning Aarti" data-hi="▶ सुबह की आरती सुनें">▶ Listen to Morning Aarti</button>
+        <a href="#panchang" class="border-2 border-maroon text-maroon font-semibold px-6 py-3 rounded-full hover:bg-maroon hover:text-white transition" data-en="Explore Sankashti Dates" data-hi="संकष्टी तिथियाँ देखें">Explore Sankashti Dates</a>
       </div>
     </div>
     <div class="relative">
-      <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-[#D4AF37]">
+      <div class="aspect-[4/5] max-h-[480px] rounded-3xl overflow-hidden shadow-2xl border-4 border-[#D4AF37]">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Ganesha_Bazaar.jpg/640px-Ganesha_Bazaar.jpg" alt="Lord Ganesha" class="w-full h-full object-cover" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center bg-gradient-to-br from-[#fde9d4] to-[#f5d9b8]\'><span class=\'deva text-9xl text-maroon\'>ॐ</span></div>'">
       </div>
       <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl px-4 py-3 border border-[#e8d9c0]">
-        <p class="text-xs text-[#8a6a5a]">Next Sankashti</p>
+        <p class="text-xs text-[#8a6a5a]" data-en="Next Sankashti" data-hi="अगली संकष्टी">Next Sankashti</p>
         <p id="nextSankashti" class="font-bold text-maroon">Calculating…</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PANCHANG + MANTRA STRIP -->
 <section id="panchang" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 mb-16">
   <div class="grid md:grid-cols-2 gap-6">
     <div class="card p-6">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="display text-xl font-bold text-maroon">Today's Auspicious Timings</h2>
+        <h2 class="display text-xl font-bold text-maroon" data-en="Today's Auspicious Timings" data-hi="आज का शुभ मुहूर्त">Today's Auspicious Timings</h2>
         <span id="panchangDate" class="text-xs text-[#8a6a5a]"></span>
       </div>
       <div id="panchangGrid" class="grid grid-cols-2 gap-3 text-sm">
-        <div class="bg-[#faf6f0] rounded-lg p-3"><p class="text-[#8a6a5a] text-xs">Tithi</p><p id="tithi" class="font-semibold text-maroon">Loading…</p></div>
-        <div class="bg-[#faf6f0] rounded-lg p-3"><p class="text-[#8a6a5a] text-xs">Nakshatra</p><p id="nakshatra" class="font-semibold text-maroon">Loading…</p></div>
-        <div class="bg-[#faf6f0] rounded-lg p-3"><p class="text-[#8a6a5a] text-xs">Rahu Kaal</p><p id="rahukaal" class="font-semibold text-maroon">Loading…</p></div>
-        <div class="bg-[#faf6f0] rounded-lg p-3"><p class="text-[#8a6a5a] text-xs">Sunrise / Sunset</p><p id="sun" class="font-semibold text-maroon">Loading…</p></div>
+        <div class="bg-[#faf6f0] rounded-lg p-3"><p class="text-[#8a6a5a] text-xs" data-en="Tithi" data-hi="तिथि">Tithi</p><p id="tithi" class="font-semibold text-maroon">Loading…</p></div>
+        <div class="bg-[#faf6f0] rounded-lg p-3"><p class="text-[#8a6a5a] text-xs" data-en="Nakshatra" data-hi="नक्षत्र">Nakshatra</p><p id="nakshatra" class="font-semibold text-maroon">Loading…</p></div>
+        <div class="bg-[#faf6f0] rounded-lg p-3"><p class="text-[#8a6a5a] text-xs" data-en="Rahu Kaal" data-hi="राहु काल">Rahu Kaal</p><p id="rahukaal" class="font-semibold text-maroon">Loading…</p></div>
+        <div class="bg-[#faf6f0] rounded-lg p-3"><p class="text-[#8a6a5a] text-xs" data-en="Sunrise / Sunset" data-hi="सूर्योदय / सूर्यास्त">Sunrise / Sunset</p><p id="sun" class="font-semibold text-maroon">Loading…</p></div>
       </div>
-      <p class="mt-3 text-xs text-[#8a6a5a]">Source: free Panchang API (fallback to local calculation if offline).</p>
     </div>
     <div class="card p-6" id="mantraCard">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="display text-xl font-bold text-maroon">Mantra of the Day</h2>
-        <button id="nextMantra" class="text-xs text-saffron font-semibold hover:underline">Next ↻</button>
+        <h2 class="display text-xl font-bold text-maroon" data-en="Mantra of the Day" data-hi="आज का मंत्र">Mantra of the Day</h2>
+        <button id="nextMantra" class="text-xs text-saffron font-semibold hover:underline" data-en="Next ↻" data-hi="अगला ↻">Next ↻</button>
       </div>
       <p id="mantraSanskrit" class="deva text-2xl text-maroon leading-relaxed mb-2">ॐ गं गणपतये नमः</p>
       <p id="mantraTranslit" class="text-sm italic text-[#5a3a2a] mb-2">Om Gam Ganapataye Namah</p>
       <p id="mantraMeaning" class="text-sm text-[#5a3a2a] mb-4">Salutations to the Lord of Ganas — the most powerful Ganesh mantra for removing obstacles.</p>
-      <div class="flex items-center gap-3">
-        <button id="playMantra" class="bg-maroon text-white text-sm px-4 py-2 rounded-full hover:bg-deepmaroon">▶ Play</button>
-        <audio id="mantraAudio" src="https://archive.org/download/GaneshAarti/GaneshAarti.mp3" preload="none"></audio>
+      <div class="flex items-center gap-3 flex-wrap">
+        <button id="playMantra" class="bg-maroon text-white text-sm px-4 py-2 rounded-full hover:bg-deepmaroon">▶ Play Chant</button>
         <div class="flex items-center gap-2 ml-auto">
           <span id="jaapCount" class="font-bold text-maroon text-lg">0</span>
           <span class="text-xs text-[#8a6a5a]">/ 108</span>
@@ -152,31 +143,30 @@
   </div>
 </section>
 
-<!-- CORE SECTIONS -->
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-  <h2 class="display text-3xl font-bold text-maroon text-center mb-8">Sacred Wisdom</h2>
+  <h2 class="display text-3xl font-bold text-maroon text-center mb-8" data-en="Sacred Wisdom" data-hi="पवित्र ज्ञान">Sacred Wisdom</h2>
   <div class="grid md:grid-cols-3 gap-6">
     <div class="card p-6">
       <div class="text-4xl mb-3">📜</div>
-      <h3 class="display text-lg font-bold text-maroon mb-2">Sacred Texts &amp; Stotras</h3>
-      <p class="text-sm text-[#5a3a2a] mb-4">Ganapati Atharvashirsha, Sankata Nashana Stotram, Ganesh Chalisa and more.</p>
+      <h3 class="display text-lg font-bold text-maroon mb-2" data-en="Sacred Texts &amp; Stotras" data-hi="पवित्र ग्रंथ और स्तोत्र">Sacred Texts &amp; Stotras</h3>
+      <p class="text-sm text-[#5a3a2a] mb-4" data-en="Ganapati Atharvashirsha, Sankata Nashana Stotram, Ganesh Chalisa and more." data-hi="गणपति अथर्वशीर्ष, संकट नाशन स्तोत्र, गणेश चालीसा और अधिक।">Ganapati Atharvashirsha, Sankata Nashana Stotram, Ganesh Chalisa and more.</p>
       <ul class="space-y-2 text-sm">
-        <li><a href="#" class="text-saffron hover:underline">Ganapati Atharvashirsha (PDF)</a></li>
-        <li><a href="#" class="text-saffron hover:underline">Sankata Nashana Stotram</a></li>
-        <li><a href="#" class="text-saffron hover:underline">Ganesh Chalisa</a></li>
-        <li><a href="#" class="text-saffron hover:underline">Ganesh Ashtakam</a></li>
+        <li><button data-stotra="atharva" class="text-saffron hover:underline text-left">Ganapati Atharvashirsha</button></li>
+        <li><button data-stotra="sankata" class="text-saffron hover:underline text-left">Sankata Nashana Stotram</button></li>
+        <li><button data-stotra="chalisa" class="text-saffron hover:underline text-left">Ganesh Chalisa</button></li>
+        <li><button data-stotra="vighna" class="text-saffron hover:underline text-left">Vighnaharta Stotram</button></li>
       </ul>
     </div>
     <div class="card p-6">
       <div class="text-4xl mb-3">🛕</div>
-      <h3 class="display text-lg font-bold text-maroon mb-2">Ashtavinayak &amp; Famous Temples</h3>
-      <p class="text-sm text-[#5a3a2a] mb-4">Interactive map and darshan guides for Siddhivinayak, Dagdusheth Halwai and the 8 Ashtavinayak temples.</p>
+      <h3 class="display text-lg font-bold text-maroon mb-2" data-en="Ashtavinayak &amp; Famous Temples" data-hi="अष्टविनायक और प्रसिद्ध मंदिर">Ashtavinayak &amp; Famous Temples</h3>
+      <p class="text-sm text-[#5a3a2a] mb-4" data-en="Interactive map and darshan guides for Siddhivinayak, Dagdusheth Halwai and the 8 Ashtavinayak temples." data-hi="सिद्धिविनायक, डगडूशेठ हलवाई और 8 अष्टविनायक मंदिरों के लिए इंटरैक्टिव मानचित्र।">Interactive map and darshan guides.</p>
       <div id="templeList" class="space-y-2 text-sm max-h-48 overflow-auto"></div>
     </div>
     <div class="card p-6">
       <div class="text-4xl mb-3">🐘</div>
-      <h3 class="display text-lg font-bold text-maroon mb-2">Symbolism &amp; Mythology</h3>
-      <p class="text-sm text-[#5a3a2a] mb-4">Visual breakdown of Ganesha's iconography and stories from the Mudgala &amp; Ganesha Purana.</p>
+      <h3 class="display text-lg font-bold text-maroon mb-2" data-en="Symbolism &amp; Mythology" data-hi="प्रतीक और पौराणिक कथाएँ">Symbolism &amp; Mythology</h3>
+      <p class="text-sm text-[#5a3a2a] mb-4" data-en="Visual breakdown of Ganesha's iconography and stories from the Mudgala &amp; Ganesha Purana." data-hi="गणेश के चिह्नों का दृश्य विश्लेषण और मुद्गल व गणेश पुराण की कथाएँ।">Visual breakdown of iconography.</p>
       <div class="grid grid-cols-2 gap-2 text-xs">
         <div class="bg-[#faf6f0] rounded p-2"><b>Modak</b><br>Sweet reward of sadhana</div>
         <div class="bg-[#faf6f0] rounded p-2"><b>Broken Tusk</b><br>Sacrifice for wisdom</div>
@@ -187,57 +177,76 @@
   </div>
 </section>
 
-<!-- 108 NAMES -->
 <section id="names" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
   <div class="card p-6">
     <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
-      <h2 class="display text-2xl font-bold text-maroon">108 Names of Lord Ganesha</h2>
-      <input id="nameSearch" type="text" placeholder="Search a name…" class="border border-[#e8d9c0] rounded-full px-4 py-2 text-sm w-60">
+      <h2 class="display text-2xl font-bold text-maroon" data-en="108 Names of Lord Ganesha" data-hi="भगवान गणेश के 108 नाम">108 Names of Lord Ganesha</h2>
+      <input id="nameSearch" type="text" placeholder="Search a name…" class="border border-[#e8d9c0] rounded-full px-4 py-2 text-sm w-full sm:w-60">
     </div>
     <div id="namesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-auto"></div>
   </div>
 </section>
 
-<!-- VIRTUAL PUJA -->
 <section id="puja" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
   <div class="card p-8 text-center relative overflow-hidden">
-    <h2 class="display text-3xl font-bold text-maroon mb-2">Interactive Virtual Puja</h2>
-    <p class="text-sm text-[#5a3a2a] mb-6">Offer your devotion. Click an icon to perform a ritual.</p>
+    <h2 class="display text-3xl font-bold text-maroon mb-2" data-en="Interactive Virtual Puja" data-hi="इंटरैक्टिव वर्चुअल पूजा">Interactive Virtual Puja</h2>
+    <p class="text-sm text-[#5a3a2a] mb-6" data-en="Offer your devotion. Click an icon to perform a ritual." data-hi="अपनी भक्ति अर्पित करें। अनुष्ठान के लिए आइकन पर क्लिक करें।">Offer your devotion. Click an icon to perform a ritual.</p>
     <div id="altar" class="relative mx-auto w-full max-w-2xl h-72 bg-gradient-to-b from-[#fde9d4] to-[#f5d9b8] rounded-2xl border-2 border-[#D4AF37] flex items-center justify-center overflow-hidden">
       <span class="deva text-8xl text-maroon opacity-80">ॐ</span>
       <div id="offerings" class="absolute inset-0 pointer-events-none"></div>
     </div>
-    <div class="flex flex-wrap justify-center gap-4 mt-6">
+    <div class="flex flex-wrap justify-center gap-3 mt-6">
       <button onclick="offer('diya')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🪔 Light Diya</button>
       <button onclick="offer('flower')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🌺 Offer Flower</button>
       <button onclick="offer('durva')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🌿 Offer Durva</button>
       <button onclick="offer('modak')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🍬 Offer Modak</button>
       <button id="bellBtn" onclick="ringBell()" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🔔 Ring Bell</button>
     </div>
-    <audio id="bellAudio" src="https://archive.org/download/TempleBell/TempleBell.mp3" preload="none"></audio>
   </div>
 </section>
 
-<!-- VIRTUAL DARSHAN -->
 <section id="darshan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-  <h2 class="display text-3xl font-bold text-maroon text-center mb-6">Virtual Darshan</h2>
+  <h2 class="display text-3xl font-bold text-maroon text-center mb-6" data-en="Virtual Darshan" data-hi="वर्चुअल दर्शन">Virtual Darshan</h2>
   <div class="grid md:grid-cols-2 gap-6">
     <div class="card p-4">
       <h3 class="font-bold text-maroon mb-2">Shree Siddhivinayak Temple, Mumbai</h3>
-      <div class="aspect-video bg-black rounded-lg overflow-hidden">
-        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/live_stream?channel=UCsiddhivinayak" title="Siddhivinayak Live" frameborder="0" allowfullscreen></iframe>
+      <div class="aspect-video bg-gradient-to-br from-[#fde9d4] to-[#f5d9b8] rounded-lg overflow-hidden flex items-center justify-center">
+        <a href="https://www.youtube.com/results?search_query=siddhivinayak+temple+live+darshan" target="_blank" class="text-maroon font-semibold hover:underline">▶ Watch Live Darshan on YouTube</a>
       </div>
     </div>
     <div class="card p-4">
       <h3 class="font-bold text-maroon mb-2">Dagdusheth Halwai Ganpati, Pune</h3>
-      <div class="aspect-video bg-black rounded-lg overflow-hidden">
-        <iframe width="100%" height="100%" src="https://www.youtube.com/embed?listType=search&list=dagdusheth+ganpati+live+darshan" title="Dagdusheth Live" frameborder="0" allowfullscreen></iframe>
+      <div class="aspect-video bg-gradient-to-br from-[#fde9d4] to-[#f5d9b8] rounded-lg overflow-hidden flex items-center justify-center">
+        <a href="https://www.youtube.com/results?search_query=dagdusheth+halwai+ganpati+live+darshan" target="_blank" class="text-maroon font-semibold hover:underline">▶ Watch Live Darshan on YouTube</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<section id="stories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+  <div class="card p-6">
+    <h2 class="display text-2xl font-bold text-maroon mb-4" data-en="Stories &amp; Teachings" data-hi="कथाएँ और शिक्षाएँ">Stories &amp; Teachings</h2>
+    <div class="grid md:grid-cols-2 gap-4 text-sm text-[#5a3a2a]">
+      <div class="bg-[#faf6f0] rounded-lg p-4">
+        <h4 class="font-bold text-maroon mb-1">Ganesha &amp; the Moon</h4>
+        <p>After a feast, Ganesha's mouse stumbled on a snake; the moon laughed. Ganesha cursed the moon to wax and wane — teaching humility.</p>
+      </div>
+      <div class="bg-[#faf6f0] rounded-lg p-4">
+        <h4 class="font-bold text-maroon mb-1">The Broken Tusk</h4>
+        <p>To write the Mahabharata for Vyasa, Ganesha broke his own tusk as a pen — sacrifice for knowledge.</p>
+      </div>
+      <div class="bg-[#faf6f0] rounded-lg p-4">
+        <h4 class="font-bold text-maroon mb-1">Ganesha &amp; Kubera</h4>
+        <p>Kubera's pride was humbled when Ganesha ate all his feast yet remained hungry — true contentment is spiritual, not material.</p>
+      </div>
+      <div class="bg-[#faf6f0] rounded-lg p-4">
+        <h4 class="font-bold text-maroon mb-1">Modak Symbolism</h4>
+        <p>The modak represents the sweetness of realized Self (Atman) hidden within the hard shell of illusion (Maya).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="bg-deepmaroon text-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-3 gap-8">
     <div>
@@ -264,6 +273,17 @@
   </div>
   <div class="border-t border-[#9a3a3a] text-center py-4 text-xs text-[#f0d9c0]">© 2026 ganpat.tech — Made with devotion 🙏</div>
 </footer>
+
+<!-- Stotra Modal -->
+<div id="stotraModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-bg p-4">
+  <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-auto p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h3 id="stotraTitle" class="display text-xl font-bold text-maroon"></h3>
+      <button id="closeModal" class="text-2xl leading-none">&times;</button>
+    </div>
+    <pre id="stotraBody" class="whitespace-pre-wrap text-sm text-[#5a3a2a] font-sans"></pre>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>

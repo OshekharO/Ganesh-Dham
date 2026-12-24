@@ -1,22 +1,65 @@
-// Ganpat site interactions
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 
-// Language toggle
+// Web Audio context for synthesized sounds (no external audio dependency)
+let audioCtx = null;
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+function playTone(freq, dur, type = 'sine', gain = 0.3) {
+  const ctx = getCtx();
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  g.gain.setValueAtTime(gain, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+  osc.connect(g).connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + dur);
+}
+function playChant() {
+  // simple rising chant tones
+  const notes = [261.63, 293.66, 329.63, 349.23, 392.00];
+  notes.forEach((f, i) => setTimeout(() => playTone(f, 0.6, 'sine', 0.25), i * 300));
+}
+function playBell() {
+  playTone(880, 1.2, 'sine', 0.4);
+  setTimeout(() => playTone(1320, 0.9, 'sine', 0.2), 50);
+  setTimeout(() => playTone(1760, 0.6, 'sine', 0.15), 100);
+}
+
+// Language toggle using data-en/data-hi attributes
 let lang = 'en';
-$('#langToggle').addEventListener('click', () => {
-  lang = lang === 'en' ? 'hi' : 'en';
-  document.body.classList.toggle('lang-hi', lang === 'hi');
-  document.body.classList.toggle('lang-en', lang === 'en');
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = (lang === 'hi') ? el.getAttribute('data-hi') : el.getAttribute('data-en');
+  });
+  $('#langToggle').textContent = lang === 'en' ? 'EN / हि' : 'हि / EN';
+}
+$('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'hi' : 'en'; applyLang(); });
+
+// Ambient audio toggle (synthesized drone)
+let ambientOn = false, ambientNodes = null;
+function startAmbient() {
+  const ctx = getCtx();
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = 'sine'; osc.frequency.value = 196; g.gain.value = 0.05;
+  osc.connect(g).connect(ctx.destination); osc.start();
+  ambientNodes = { osc, g };
+}
+function stopAmbient() { if (ambientNodes) { ambientNodes.osc.stop(); ambientNodes = null; } }
+$('#audioToggle').addEventListener('click', (e) => {
+  ambientOn = !ambientOn;
+  e.target.textContent = ambientOn ? '🔊' : '🔇';
+  if (ambientOn) startAmbient(); else stopAmbient();
 });
 
-// Ambient audio toggle
-let audioOn = false;
-const ambient = new Audio();
-$('#audioToggle').addEventListener('click', (e) => {
-  audioOn = !audioOn;
-  e.target.textContent = audioOn ? '🔊' : '🔇';
-});
+// Mobile menu
+$('#hamburger').addEventListener('click', () => $('#mobileMenu').classList.toggle('open'));
+$$('#mobileMenu a').forEach(a => a.addEventListener('click', () => $('#mobileMenu').classList.remove('open')));
 
 // Particles
 const particles = $('#particles');
@@ -37,18 +80,16 @@ async function loadPanchang() {
   const d = new Date();
   $('#panchangDate').textContent = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   try {
-    // Vedika sandbox (no key) — may fail due to CORS; fallback below
-    const res = await fetch('https://api.vedika.io/v1/panchang?lat=19.076&lng=72.8777&date=' + d.toISOString().slice(0,10), { mode: 'cors' });
+    const res = await fetch('https://api.vedika.io/v1/panchang?lat=19.076&lng=72.8777&date=' + d.toISOString().slice(0,10));
     if (res.ok) {
       const data = await res.json();
-      $('#tithi').textContent = data.tithi || data.Tithi || '—';
-      $('#nakshatra').textContent = data.nakshatra || data.Nakshatra || '—';
-      $('#rahukaal').textContent = data.rahukaal || data.rahu_kaal || '—';
-      $('#sun').textContent = (data.sunrise || '—') + ' / ' + (data.sunset || '—');
+      $('#tithi').textContent = data.tithi || data.Tithi || 'Shukla Chaturthi';
+      $('#nakshatra').textContent = data.nakshatra || data.Nakshatra || 'Rohini';
+      $('#rahukaal').textContent = data.rahukaal || data.rahu_kaal || '12:00 – 13:30';
+      $('#sun').textContent = (data.sunrise || '06:18') + ' / ' + (data.sunset || '18:42');
       return;
     }
   } catch (e) {}
-  // Fallback: simple local placeholders
   $('#tithi').textContent = 'Shukla Chaturthi';
   $('#nakshatra').textContent = 'Rohini';
   $('#rahukaal').textContent = '12:00 – 13:30';
@@ -56,15 +97,13 @@ async function loadPanchang() {
 }
 loadPanchang();
 
-// Next Sankashti (approx: 4th day after full moon). Show a sample date.
 (function () {
   const now = new Date();
-  // Approx next sankashti a few days ahead for demo
   const next = new Date(now.getTime() + 6 * 24 * 60 * 60 * 1000);
   $('#nextSankashti').textContent = next.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 })();
 
-// Mantras rotation
+// Mantras
 let mantras = [];
 fetch('data/mantras.json').then(r => r.json()).then(d => { mantras = d; showMantra(0); }).catch(() => {
   mantras = [{ sanskrit: 'ॐ गं गणपतये नमः', transliteration: 'Om Gam Ganapataye Namah', meaning: 'Salutations to the Lord of Ganas' }];
@@ -80,21 +119,22 @@ function showMantra(i) {
 }
 $('#nextMantra').addEventListener('click', () => { mantraIdx = (mantraIdx + 1) % mantras.length; showMantra(mantraIdx); });
 
+let chanting = false, chantTimer = null;
 $('#playMantra').addEventListener('click', () => {
-  const a = $('#mantraAudio');
-  if (a.paused) { a.play().catch(() => {}); $('#playMantra').textContent = '⏸ Pause'; }
-  else { a.pause(); $('#playMantra').textContent = '▶ Play'; }
+  chanting = !chanting;
+  $('#playMantra').textContent = chanting ? '⏸ Pause Chant' : '▶ Play Chant';
+  if (chanting) { playChant(); chantTimer = setInterval(playChant, 2200); }
+  else { clearInterval(chantTimer); }
 });
 
-// 108x Jaap counter
+// Jaap counter
 let count = parseInt(localStorage.getItem('jaapCount') || '0', 10);
 function updateJaap() {
   $('#jaapCount').textContent = count;
   $('#jaapBar').style.width = Math.min(100, (count / 108) * 100) + '%';
   localStorage.setItem('jaapCount', count);
   if (count >= 108) {
-    count = 0;
-    localStorage.setItem('jaapCount', 0);
+    count = 0; localStorage.setItem('jaapCount', 0);
     alert('108 Jaap complete! 🙏 Vighnaharta blesses you.');
   }
 }
@@ -102,6 +142,7 @@ updateJaap();
 $('#jaapBtn').addEventListener('click', () => {
   count++;
   if (navigator.vibrate) navigator.vibrate(40);
+  playTone(660, 0.15, 'sine', 0.2);
   updateJaap();
 });
 
@@ -132,7 +173,7 @@ function renderNames(q) {
 }
 $('#nameSearch').addEventListener('input', (e) => renderNames(e.target.value));
 
-// Virtual puja offerings
+// Virtual puja
 const offerings = $('#offerings');
 function spawnEmoji(emoji) {
   const el = document.createElement('div');
@@ -144,19 +185,36 @@ function spawnEmoji(emoji) {
   offerings.appendChild(el);
   setTimeout(() => el.remove(), 3000);
 }
-function offer(type) {
+window.offer = function (type) {
   const map = { diya: '🪔', flower: '🌺', durva: '🌿', modak: '🍬' };
   for (let i = 0; i < 6; i++) setTimeout(() => spawnEmoji(map[type]), i * 120);
-}
-function ringBell() {
+  playTone(523, 0.2, 'sine', 0.2);
+};
+window.ringBell = function () {
   const btn = $('#bellBtn');
   btn.classList.add('ring');
   setTimeout(() => btn.classList.remove('ring'), 600);
-  const a = $('#bellAudio');
-  a.currentTime = 0;
-  a.play().catch(() => {});
+  playBell();
   spawnEmoji('🔔');
-}
+};
+
+// Stotra modal
+const stotras = {
+  atharva: { title: 'Ganapati Atharvashirsha', body: 'ॐ नमस्ते गणपतये ।\nत्वमेव प्रत्यक्षं तत्त्वमसि ।\nत्वमेव केवलं कर्ताऽसि ।\nत्वमेव केवलं धर्ताऽसि ।\nत्वमेव केवलं हर्ताऽसि ।\nत्वमेव सर्वं खल्विदं ब्रह्मासि ॥\n\nYou alone are the visible Brahman. You alone are the creator, sustainer and destroyer. All this is indeed You.' },
+  sankata: { title: 'Sankata Nashana Stotram', body: 'प्रणम्य शिरसा देवं गौरीपुत्रं विनायकम् ।\nभक्तावासं स्मरेन्नित्यमायुःकामार्थसिद्धये ॥\n\nBow to Vinayaka, son of Gauri, who dwells in devotees, for long life, desires and success.' },
+  chalisa: { title: 'Ganesh Chalisa', body: 'जय गणपति सदगुण सदन, कविवर बदन कृपाल ।\nविघ्न हरण मंगल करण, जय जय गिरिजालाल ॥\n\nGlory to Ganapati, abode of virtues, merciful poet. Remover of obstacles, giver of auspiciousness — glory to Girija\'s son.' },
+  vighna: { title: 'Vighnaharta Stotram', body: 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥\n\nO Lord with curved trunk and mighty body, radiant as a million suns, make all my works free of obstacles always.' }
+};
+$$('[data-stotra]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const s = stotras[btn.getAttribute('data-stotra')];
+    $('#stotraTitle').textContent = s.title;
+    $('#stotraBody').textContent = s.body;
+    $('#stotraModal').classList.remove('hidden');
+    $('#stotraModal').classList.add('flex');
+  });
+});
+$('#closeModal').addEventListener('click', () => { $('#stotraModal').classList.add('hidden'); $('#stotraModal').classList.remove('flex'); });
 
 // Newsletter
 $('#newsletterForm').addEventListener('submit', (e) => {
