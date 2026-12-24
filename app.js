@@ -23,26 +23,30 @@ function playTone(freq, dur, type = 'sine', gain = 0.3) {
 function playChant() {
   const ctx = getCtx();
   const now = ctx.currentTime;
-  // Om-like drone: fundamental + fifth + octave with slow attack & vibrato
-  [130.81, 196.0, 261.63].forEach((f, idx) => {
+  // Richer Om drone: multiple harmonics with slow attack, vibrato, and long sustain
+  [65.41, 130.81, 196.0, 261.63, 392.0].forEach((f, idx) => {
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
     const lfo = ctx.createOscillator();
     const lfoGain = ctx.createGain();
-    osc.type = 'sine';
+    osc.type = idx === 0 ? 'sine' : 'triangle';
     osc.frequency.value = f;
-    lfo.frequency.value = 4 + idx * 0.5;
-    lfoGain.gain.value = 1.5;
+    lfo.frequency.value = 3.5 + idx * 0.3;
+    lfoGain.gain.value = 2.0;
     lfo.connect(lfoGain).connect(osc.frequency);
+    const vol = 0.10 - idx * 0.015;
     g.gain.setValueAtTime(0, now);
-    g.gain.linearRampToValueAtTime(0.12 - idx * 0.03, now + 0.6);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 2.0);
+    g.gain.linearRampToValueAtTime(vol, now + 0.8);
+    g.gain.setValueAtTime(vol, now + 1.6);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 3.0);
     osc.connect(g).connect(ctx.destination);
     osc.start(now);
     lfo.start(now);
-    osc.stop(now + 2.0);
-    lfo.stop(now + 2.0);
+    osc.stop(now + 3.0);
+    lfo.stop(now + 3.0);
   });
+  // Soft tanpura-like pluck
+  setTimeout(() => playTone(523.25, 0.4, 'sine', 0.08), 100);
 }
 function playBell() {
   playTone(880, 1.2, 'sine', 0.4);
@@ -58,7 +62,7 @@ function applyLang() {
   });
   const t = lang === 'en' ? 'EN / हि' : 'हि / EN';
   $('#langToggle').textContent = t;
-  const m = $('#langToggleMobile'); if (m) m.textContent = t;
+  const m = $('#langToggleMobile'); if (m) m.innerHTML = '<i class="fa-solid fa-language"></i> ' + t;
 }
 $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'hi' : 'en'; applyLang(); });
 const ltm = $('#langToggleMobile');
@@ -147,12 +151,18 @@ function showMantra(i) {
 $('#nextMantra').addEventListener('click', () => { mantraIdx = (mantraIdx + 1) % mantras.length; showMantra(mantraIdx); });
 
 let chanting = false, chantTimer = null;
-$('#playMantra').addEventListener('click', () => {
-  chanting = !chanting;
-  $('#playMantra').textContent = chanting ? '⏸ Pause Chant' : '▶ Play Chant';
-  if (chanting) { playChant(); chantTimer = setInterval(playChant, 2400); }
-  else { clearInterval(chantTimer); }
-});
+function startChanting() {
+  chanting = true;
+  $('#playMantra').innerHTML = '<i class="fa-solid fa-pause"></i> <span data-en="Pause Chant" data-hi="जाप रोकें">Pause Chant</span>';
+  playChant(); chantTimer = setInterval(playChant, 3200);
+}
+function stopChanting() {
+  chanting = false;
+  clearInterval(chantTimer);
+  $('#playMantra').innerHTML = '<i class="fa-solid fa-play"></i> <span data-en="Play Chant" data-hi="जाप चलाएँ">Play Chant</span>';
+}
+$('#playMantra').addEventListener('click', () => { if (chanting) stopChanting(); else startChanting(); });
+$('#playAarti').addEventListener('click', () => { if (!chanting) startChanting(); playChant(); });
 
 // Jaap counter
 let count = parseInt(localStorage.getItem('jaapCount') || '0', 10);
