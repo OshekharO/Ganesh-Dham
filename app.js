@@ -21,9 +21,28 @@ function playTone(freq, dur, type = 'sine', gain = 0.3) {
   osc.stop(ctx.currentTime + dur);
 }
 function playChant() {
-  // simple rising chant tones
-  const notes = [261.63, 293.66, 329.63, 349.23, 392.00];
-  notes.forEach((f, i) => setTimeout(() => playTone(f, 0.6, 'sine', 0.25), i * 300));
+  const ctx = getCtx();
+  const now = ctx.currentTime;
+  // Om-like drone: fundamental + fifth + octave with slow attack & vibrato
+  [130.81, 196.0, 261.63].forEach((f, idx) => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = f;
+    lfo.frequency.value = 4 + idx * 0.5;
+    lfoGain.gain.value = 1.5;
+    lfo.connect(lfoGain).connect(osc.frequency);
+    g.gain.setValueAtTime(0, now);
+    g.gain.linearRampToValueAtTime(0.12 - idx * 0.03, now + 0.6);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 2.0);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(now);
+    lfo.start(now);
+    osc.stop(now + 2.0);
+    lfo.stop(now + 2.0);
+  });
 }
 function playBell() {
   playTone(880, 1.2, 'sine', 0.4);
@@ -131,7 +150,7 @@ let chanting = false, chantTimer = null;
 $('#playMantra').addEventListener('click', () => {
   chanting = !chanting;
   $('#playMantra').textContent = chanting ? '⏸ Pause Chant' : '▶ Play Chant';
-  if (chanting) { playChant(); chantTimer = setInterval(playChant, 2200); }
+  if (chanting) { playChant(); chantTimer = setInterval(playChant, 2400); }
   else { clearInterval(chantTimer); }
 });
 
