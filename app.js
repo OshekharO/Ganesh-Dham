@@ -5,6 +5,7 @@ const $$ = (s) => document.querySelectorAll(s);
 let audioCtx = null;
 function getCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
 function playTone(freq, dur, type = 'sine', gain = 0.3) {
@@ -36,9 +37,13 @@ function applyLang() {
   document.querySelectorAll('[data-en]').forEach(el => {
     el.textContent = (lang === 'hi') ? el.getAttribute('data-hi') : el.getAttribute('data-en');
   });
-  $('#langToggle').textContent = lang === 'en' ? 'EN / हि' : 'हि / EN';
+  const t = lang === 'en' ? 'EN / हि' : 'हि / EN';
+  $('#langToggle').textContent = t;
+  const m = $('#langToggleMobile'); if (m) m.textContent = t;
 }
 $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'hi' : 'en'; applyLang(); });
+const ltm = $('#langToggleMobile');
+if (ltm) ltm.addEventListener('click', () => { lang = lang === 'en' ? 'hi' : 'en'; applyLang(); });
 
 // Ambient audio toggle (synthesized drone)
 let ambientOn = false, ambientNodes = null;
@@ -58,8 +63,11 @@ $('#audioToggle').addEventListener('click', (e) => {
 });
 
 // Mobile menu
-$('#hamburger').addEventListener('click', () => $('#mobileMenu').classList.toggle('open'));
-$$('#mobileMenu a').forEach(a => a.addEventListener('click', () => $('#mobileMenu').classList.remove('open')));
+$('#hamburger').addEventListener('click', () => {
+  const m = $('#mobileMenu');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+});
+$$('#mobileMenu a').forEach(a => a.addEventListener('click', () => { $('#mobileMenu').style.display = 'none'; }));
 
 // Particles
 const particles = $('#particles');
@@ -178,7 +186,7 @@ const offerings = $('#offerings');
 function spawnEmoji(emoji) {
   const el = document.createElement('div');
   el.className = 'petal';
-  el.textContent = emoji;
+  el.innerHTML = emoji;
   el.style.left = (20 + Math.random() * 60) + '%';
   el.style.top = '10%';
   el.style.fontSize = (24 + Math.random() * 16) + 'px';
@@ -186,7 +194,7 @@ function spawnEmoji(emoji) {
   setTimeout(() => el.remove(), 3000);
 }
 window.offer = function (type) {
-  const map = { diya: '🪔', flower: '🌺', durva: '🌿', modak: '🍬' };
+  const map = { diya: '<i class="fa-solid fa-fire-flame-curved"></i>', flower: '<i class="fa-solid fa-spa"></i>', durva: '<i class="fa-solid fa-leaf"></i>', modak: '<i class="fa-solid fa-candy-cane"></i>' };
   for (let i = 0; i < 6; i++) setTimeout(() => spawnEmoji(map[type]), i * 120);
   playTone(523, 0.2, 'sine', 0.2);
 };
@@ -195,7 +203,7 @@ window.ringBell = function () {
   btn.classList.add('ring');
   setTimeout(() => btn.classList.remove('ring'), 600);
   playBell();
-  spawnEmoji('🔔');
+  spawnEmoji('<i class="fa-solid fa-bell"></i>');
 };
 
 // Stotra modal
@@ -210,11 +218,10 @@ $$('[data-stotra]').forEach(btn => {
     const s = stotras[btn.getAttribute('data-stotra')];
     $('#stotraTitle').textContent = s.title;
     $('#stotraBody').textContent = s.body;
-    $('#stotraModal').classList.remove('hidden');
-    $('#stotraModal').classList.add('flex');
+    $('#stotraModal').style.display = 'flex';
   });
 });
-$('#closeModal').addEventListener('click', () => { $('#stotraModal').classList.add('hidden'); $('#stotraModal').classList.remove('flex'); });
+$('#closeModal').addEventListener('click', () => { $('#stotraModal').style.display = 'none'; });
 
 // Newsletter
 $('#newsletterForm').addEventListener('submit', (e) => {

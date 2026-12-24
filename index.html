@@ -19,6 +19,7 @@
     }
   }
 </script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
   body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FAF6F0; color: #2a1a12; }
   .deva { font-family: 'Rozha One', serif; }
@@ -72,12 +73,13 @@
         <button id="hamburger" class="md:hidden w-9 h-9 rounded-full border border-[#e8d9c0] flex items-center justify-center">☰</button>
       </div>
     </div>
-    <div id="mobileMenu" class="pb-3 space-y-2 text-sm font-medium">
+    <div id="mobileMenu" class="pb-3 space-y-2 text-sm font-medium" style="display:none;">
       <a href="#home" class="block hover:text-saffron">Home</a>
       <a href="#mantras" class="block hover:text-saffron">Mantras &amp; Aarti</a>
       <a href="#names" class="block hover:text-saffron">108 Names</a>
       <a href="#stories" class="block hover:text-saffron">Stories &amp; Teachings</a>
       <a href="#darshan" class="block hover:text-saffron">Virtual Darshan</a>
+      <button id="langToggleMobile" class="mt-2 text-xs border border-[#e8d9c0] rounded-full px-3 py-1 hover:bg-white">EN / हि</button>
     </div>
   </div>
 </header>
@@ -196,11 +198,11 @@
       <div id="offerings" class="absolute inset-0 pointer-events-none"></div>
     </div>
     <div class="flex flex-wrap justify-center gap-3 mt-6">
-      <button onclick="offer('diya')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🪔 Light Diya</button>
-      <button onclick="offer('flower')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🌺 Offer Flower</button>
-      <button onclick="offer('durva')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🌿 Offer Durva</button>
-      <button onclick="offer('modak')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🍬 Offer Modak</button>
-      <button id="bellBtn" onclick="ringBell()" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white">🔔 Ring Bell</button>
+      <button onclick="offer('diya')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white"><i class="fa-solid fa-fire-flame-curved text-saffron"></i> Light Diya</button>
+      <button onclick="offer('flower')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white"><i class="fa-solid fa-spa text-pink-500"></i> Offer Flower</button>
+      <button onclick="offer('durva')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white"><i class="fa-solid fa-leaf text-green-600"></i> Offer Durva</button>
+      <button onclick="offer('modak')" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white"><i class="fa-solid fa-candy-cane text-amber-600"></i> Offer Modak</button>
+      <button id="bellBtn" onclick="ringBell()" class="bg-[#faf6f0] border border-[#e8d9c0] px-4 py-2 rounded-full text-sm hover:bg-white"><i class="fa-solid fa-bell text-gold"></i> Ring Bell</button>
     </div>
   </div>
 </section>
