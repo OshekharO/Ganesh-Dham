@@ -46,6 +46,39 @@ data/
   ashtavinayak.json
 ```
 
+## Local Development
+
+Since this project uses static HTML, CSS, JavaScript, and local JSON datasets (`data/`), serving files via a local HTTP server is recommended to avoid browser CORS restrictions when fetching JSON files (`fetch()`).
+
+### Prerequisites
+
+- A modern web browser (Chrome, Firefox, Safari, Edge)
+- Python 3, Node.js, or any static HTTP server
+
+### Running Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/your-username/Ganesh-Dham.git
+   cd Ganesh-Dham
+   ```
+
+2. **Start a local development server:**
+
+   - **Using Python 3:**
+     ```bash
+     python3 -m http.server 8000
+     ```
+   - **Using Node.js (`serve`):**
+     ```bash
+     npx serve .
+     ```
+   - **Using VS Code:**
+     Open the folder in VS Code and use the **Live Server** extension.
+
+3. **Open in your browser:**
+   Navigate to `http://localhost:8000` (or `http://localhost:3000` depending on your server).
+
 ## Deploy to Cloudflare Pages
 
 1. Push this folder to a Git repository (or upload directly).
