@@ -46,6 +46,33 @@ data/
   ashtavinayak.json
 ```
 
+## Local Setup
+
+To run Shri Ganesh Dham locally on your development machine, follow these steps:
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/your-username/Ganesh-Dham.git
+   cd Ganesh-Dham
+   ```
+
+2. **Serve the static files:**
+   Because this is a static web application requiring no build step or package dependencies, you can launch a local HTTP server using any of the following methods:
+
+   - **Python 3:**
+     ```bash
+     python3 -m http.server 8000
+     ```
+   - **Node.js (`npx serve`):**
+     ```bash
+     npx serve
+     ```
+   - **VS Code Live Server:**
+     Open the project workspace in Visual Studio Code and launch the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension.
+
+3. **Open in your browser:**
+   Open `http://localhost:8000` (or the local URL provided by your server) to interact with the web application.
+
 ## Deploy to Cloudflare Pages
 
 1. Push this folder to a Git repository (or upload directly).
