@@ -1,95 +1,125 @@
-# Shri Ganesh Dham — ganpat.tech
+<div align="center">
 
-A peaceful digital sanctuary for devotees of Lord Ganesha. Daily mantras, sacred
-stotras, the 108 names, auspicious panchang timings, live temple darshan and an
-interactive virtual puja — all in one place.
+# 🐘 Shri Ganesh Dham
 
-Live site: https://ganpat.tech/
+### **[ganpat.tech](https://ganpat.tech/)**
 
-## Features
+*A peaceful digital sanctuary for devotees of Lord Ganesha.*
 
-- Sticky header with primary navigation and mobile menu
-- Hero section with animated marigold particles
-- Daily Panchang (Tithi, Nakshatra, Rahu Kaal, Sunrise/Sunset) with API + fallback
-- Mantra of the Day with chant playback (Web Audio) and 108x Jaap counter
-- Sacred texts & stotras modal
-- 108 Names of Lord Ganesha with search
-- Ashtavinayak & famous temples list
-- Symbolism & mythology breakdown
-- Interactive virtual puja altar (diya, flower, durva, modak, bell)
-- Virtual darshan links
-- Stories & teachings
-- Newsletter / WhatsApp alerts opt-in
-- English / हिन्दी language toggle
-- SEO: meta tags, Open Graph, Twitter Card, JSON-LD, sitemap, robots.txt
-- Favicon (Om symbol)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Site-ganpat.tech-orange?style=for-the-badge&logo=globe)](https://ganpat.tech/)
+[![Cloudflare Pages](https://img.shields.io/badge/Hosted_on-Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
-## Tech Stack
+</div>
 
-- Plain HTML5, CSS (Tailwind via CDN), vanilla JavaScript
-- Web Audio API for synthesized chant/bell sounds
-- Static JSON datasets (no backend required)
-- Cloudflare Pages hosting
+---
 
-## Project Structure
+## 🌸 About The Project
 
+**Shri Ganesh Dham** is a serene web application dedicated to Vighnaharta Lord Ganesha. It brings together sacred chants, daily astrological timings (Panchang), the 108 sacred names, temple darshan guides, and an immersive interactive virtual puja altar—crafted with devotion and modern web standards.
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+| :--- | :--- |
+| **🪔 Interactive Virtual Puja** | Perform virtual puja with interactive items: light a diya, offer flowers, durva grass, and modak, ring the temple bell, and experience synthesized chant/bell sounds via the Web Audio API. |
+| **📅 Daily Panchang** | Real-time & calculated Tithi, Nakshatra, Rahu Kaal, Sunrise, and Sunset timings with robust API fallback. |
+| **📿 Mantra of the Day & Jaap Counter** | Daily sacred mantras with chant playback and a built-in 108x Jaap meditation counter. |
+| **📜 Sacred Texts & Stotras** | Collection of revered stotras, mantras, and a comprehensive glossary of symbolism and mythology. |
+| **🔤 108 Names (Ashtottara Shatanamavali)** | Complete 108 names of Lord Ganesha with English and Sanskrit transliteration and instant search. |
+| **🏛️ Ashtavinayak & Holy Temples** | Detailed guide to the eight revered Swayambhu Ganesha temples in Maharashtra and other famous shrines. |
+| **🌐 Bilingual Support** | Seamless toggle between **English** and **हिन्दी** (Hindi). |
+| **📱 Modern & Responsive UI** | Sticky navigation, hero section with animated marigold particles, and smooth mobile responsiveness. |
+| **⚡ High Performance** | Lightweight static architecture with zero backend dependencies, blazing-fast Cloudflare Pages delivery, and PWA/SEO optimizations. |
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** Plain HTML5, CSS (Tailwind via CDN), Vanilla JavaScript (ES6+)
+- **Audio:** Web Audio API (for synthesized temple bells and chants)
+- **Data Layer:** Static JSON datasets (`mantras.json`, `names108.json`, `ashtavinayak.json`)
+- **Hosting & Edge:** Cloudflare Pages (`_headers`, SEO optimization, sitemap.xml, robots.txt)
+
+---
+
+## 📁 Project Structure
+
+```text
+Ganesh-Dham/
+├── index.html        # Main landing page & interactive UI
+├── app.js            # Core application logic & Web Audio synthesizer
+├── favicon.svg       # Sacred Om favicon
+├── _headers          # Cloudflare Pages security & caching headers
+├── robots.txt        # Search engine crawler directives
+├── sitemap.xml       # XML Sitemap for SEO indexing
+└── data/             # Sacred datasets
+    ├── mantras.json  # Mantras & stotras repository
+    ├── names108.json # 108 Names of Lord Ganesha
+    └── ashtavinayak.json # Ashtavinayak temple details
 ```
-index.html        Main page
-app.js            Interactivity
-favicon.svg       Favicon
-_headers          Cloudflare Pages headers
-robots.txt        Crawler rules
-sitemap.xml       Sitemap
-data/
-  mantras.json
-  names108.json
-  ashtavinayak.json
-```
 
-## Local Setup
+---
 
-Since this is a static web application that fetches local JSON datasets (via `fetch()`), running it directly from the file system (`file://`) may cause CORS restrictions in modern browsers. It is recommended to use a local development server.
+## 🚀 Local Development Setup
+
+Since this static web application fetches local JSON datasets via `fetch()`, running it directly from your file system (`file://`) may trigger CORS restrictions in modern browsers. It is recommended to use a lightweight local server.
 
 ### Prerequisites
 - A modern web browser (Chrome, Firefox, Safari, Edge)
-- Python 3.x, Node.js, or VS Code (optional, for running a local server)
+- Python 3.x, Node.js, or VS Code
 
 ### Running Locally
 
-You can use any static file server. Here are a few common options:
+Choose one of the following methods to start a local development server:
 
 #### Option 1: Python (Built-in)
-If you have Python installed:
 ```bash
 python3 -m http.server 8000
 ```
 Then open `http://localhost:8000` in your browser.
 
 #### Option 2: Node.js (`npx serve`)
-If you have Node.js installed:
 ```bash
 npx serve
 ```
-Then open the provided local URL (usually `http://localhost:3000`).
+Then open the provided local URL in your browser.
 
-#### Option 3: VS Code Live Server Extension
-1. Open the project folder in Visual Studio Code.
+#### Option 3: VS Code Live Server
+1. Open the project folder in [Visual Studio Code](https://code.visualstudio.com/).
 2. Install the **Live Server** extension by Ritwick Dey.
 3. Right-click `index.html` and select **Open with Live Server**.
 
-## Deploy to Cloudflare Pages
+---
 
-1. Push this folder to a Git repository (or upload directly).
-2. In Cloudflare Pages: Create project → Connect to Git.
-3. Build settings:
-   - Framework preset: None
-   - Build command: (empty)
-   - Build output directory: /
-4. Add custom domain `ganpat.tech`.
-5. (Optional) Set up `_headers` is already included for caching/security.
+## ☁️ Deployment (Cloudflare Pages)
 
-No build step or Node dependencies required.
+This project is optimized for effortless deployment on Cloudflare Pages:
 
-## Credits
+1. Push this repository to GitHub or GitLab.
+2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/), navigate to **Workers & Pages** > **Create application** > **Pages** > **Connect to Git**.
+3. Select your repository and configure build settings:
+   - **Framework preset:** `None`
+   - **Build command:** *(leave empty)*
+   - **Build output directory:** `/`
+4. Save and deploy! Bind your custom domain (`ganpat.tech`).
 
-Developed by Saksham Shekher — https://netverse.eu.org/
+---
+
+## 👤 Author & Credits
+
+- **Developer:** [Saksham Shekher](https://netverse.eu.org/)
+- **Repository:** [GitHub - OshekharO/Ganesh-Dham](https://github.com/OshekharO/Ganesh-Dham)
+
+---
+
+<div align="center">
+
+### *॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥*
+### *॥ निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥*
+
+</div>
