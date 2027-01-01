@@ -46,6 +46,37 @@ data/
   ashtavinayak.json
 ```
 
+## Local Setup
+
+Since this is a static web application that fetches local JSON datasets (via `fetch()`), running it directly from the file system (`file://`) may cause CORS restrictions in modern browsers. It is recommended to use a local development server.
+
+### Prerequisites
+- A modern web browser (Chrome, Firefox, Safari, Edge)
+- Python 3.x, Node.js, or VS Code (optional, for running a local server)
+
+### Running Locally
+
+You can use any static file server. Here are a few common options:
+
+#### Option 1: Python (Built-in)
+If you have Python installed:
+```bash
+python3 -m http.server 8000
+```
+Then open `http://localhost:8000` in your browser.
+
+#### Option 2: Node.js (`npx serve`)
+If you have Node.js installed:
+```bash
+npx serve
+```
+Then open the provided local URL (usually `http://localhost:3000`).
+
+#### Option 3: VS Code Live Server Extension
+1. Open the project folder in Visual Studio Code.
+2. Install the **Live Server** extension by Ritwick Dey.
+3. Right-click `index.html` and select **Open with Live Server**.
+
 ## Deploy to Cloudflare Pages
 
 1. Push this folder to a Git repository (or upload directly).
