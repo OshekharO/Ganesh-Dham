@@ -46,6 +46,48 @@ data/
   ashtavinayak.json
 ```
 
+## Local Setup & Development
+
+Since this is a static website powered by HTML, CSS, JavaScript, and local JSON datasets, no complex build system or Node.js package installation is required. However, because the app fetches local JSON files (`data/*.json`), running it via a local static HTTP server is recommended to avoid CORS restrictions when opening files directly via the `file://` protocol.
+
+### Prerequisites
+
+- A modern web browser (Chrome, Firefox, Safari, Edge)
+- Any local static file server (e.g., Python, Node.js `serve`, or VS Code Live Server)
+
+### Quick Start Steps
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/your-username/Ganesh-Dham.git
+   cd Ganesh-Dham
+   ```
+
+2. **Run a local development server:**
+   
+   Choose one of the following methods depending on your preferred tool:
+
+   - **Using Python (Python 3):**
+     ```bash
+     python3 -m http.server 8000
+     ```
+   
+   - **Using Node.js (`serve` package):**
+     ```bash
+     npx serve .
+     ```
+
+   - **Using PHP:**
+     ```bash
+     php -S localhost:8000
+     ```
+
+   - **Using VS Code:**
+     Open the project folder in Visual Studio Code and use the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension to view the site.
+
+3. **Open in your browser:**
+   Navigate to `http://localhost:8000` (or the port specified by your local server) to view and test the application.
+
 ## Deploy to Cloudflare Pages
 
 1. Push this folder to a Git repository (or upload directly).
